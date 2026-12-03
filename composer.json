@@ -1,0 +1,17 @@
+{
+    "name": "mvplounge/auth",
+    "description": "MVP Lounge common OAuth and authorization contracts.",
+    "type": "library",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "MvpLounge\\OAuth\\": "src/Labs/OAuth/"
+        }
+    },
+    "scripts": {
+        "test": "@php src/Labs/Sandbox/oauth-contract-smoke.php"
+    }
+}

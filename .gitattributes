@@ -1,2 +1,11 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+/.env export-ignore
+/.env.* export-ignore
+/.git export-ignore
+/.github export-ignore
+/.vscode export-ignore
+/src/Labs/Sandbox export-ignore
+/tests export-ignore
+/composer.lock export-ignore
