@@ -11,6 +11,11 @@
             "MvpLounge\\OAuth\\": "src/Labs/OAuth/"
         }
     },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
     "scripts": {
         "test": "@php src/Labs/Sandbox/oauth-contract-smoke.php"
     }
