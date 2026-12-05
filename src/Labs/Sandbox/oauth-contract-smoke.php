@@ -36,4 +36,30 @@ foreach (["short", str_repeat("a", 129), str_repeat("a", 42) . "/"] as $invalid)
     }
 }
 
+$nonce = OAuthSecurity::createState();
+$valid = ["client", "https://example.test/callback", ["openid", "email"], $state, $pair, ["nonce" => $nonce]];
+OAuthSecurity::validateAuthorizationRequest(...$valid);
+OAuthSecurity::validateAuthorizationRequest("client", "http://127.0.0.1:8080/callback", ["openid"], $state, $pair, ["nonce" => $nonce]);
+$badPair = $pair;
+$badPair["challenge"] = str_repeat("a", 43);
+foreach ([
+    ["", $valid[1], $valid[2], $state, $pair, $valid[5]],
+    ["client", "http://example.test/callback", $valid[2], $state, $pair, $valid[5]],
+    ["client", "https://example.test/callback#fragment", $valid[2], $state, $pair, $valid[5]],
+    ["client", "https://user@example.test/callback", $valid[2], $state, $pair, $valid[5]],
+    ["client", $valid[1], ["email"], $state, $pair, $valid[5]],
+    ["client", $valid[1], ["openid", "bad scope"], $state, $pair, $valid[5]],
+    ["client", $valid[1], $valid[2], "", $pair, $valid[5]],
+    ["client", $valid[1], $valid[2], $state, [], $valid[5]],
+    ["client", $valid[1], $valid[2], $state, $badPair, $valid[5]],
+    ["client", $valid[1], $valid[2], $state, $pair, []],
+    ["client", $valid[1], $valid[2], $state, $pair, ["nonce" => $state]],
+] as $invalid) {
+    try {
+        OAuthSecurity::validateAuthorizationRequest(...$invalid);
+        throw new RuntimeException("Invalid authorization request was accepted.");
+    } catch (InvalidArgumentException $expected) {
+    }
+}
+
 echo "PASS: common OAuth contracts and security primitives.\n";
